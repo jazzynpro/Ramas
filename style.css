@@ -1,3 +1,165 @@
-body { font-family: sans-serif; background-color: #f4f4f4; color: #333; padding: 20px; }
-.comando { background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid #2ecc71; border-radius: 4px; }
-h1 { color: #2c3e50; }
+/* ===== RESET ===== */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    
+    color: #ffffff;
+
+    min-height: 100vh;
+
+    padding: 40px 20px;
+}
+
+/* ===== HEADER ===== */
+
+header{
+    text-align: center;
+
+    margin-bottom: 50px;
+
+    animation: aparecer 1s ease;
+}
+
+h1{
+    font-size: 3rem;
+
+    color: #38bdf8;
+
+    margin-bottom: 10px;
+
+    letter-spacing: 1px;
+}
+
+header p{
+    color: #cbd5e1;
+
+    font-size: 1.1rem;
+}
+
+/* ===== CONTENEDOR ===== */
+
+#contenedor{
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 25px;
+}
+
+/* ===== TARJETAS ===== */
+
+.comando{
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(10px);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: all 0.35s ease;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* LINEA SUPERIOR */
+
+.comando::before{
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    background: linear-gradient(to right, #38bdf8, #22c55e);
+}
+
+/* HOVER */
+
+.comando:hover{
+    transform: translateY(-10px) scale(1.02);
+
+    border-color: #38bdf8;
+
+    box-shadow: 0 15px 30px rgba(56,189,248,0.25);
+}
+
+/* TITULOS */
+
+.comando h2{
+    font-size: 1.8rem;
+
+    margin-bottom: 15px;
+
+    color: #f8fafc;
+}
+
+/* TEXTOS */
+
+.comando p{
+    color: #cbd5e1;
+
+    line-height: 1.7;
+
+    font-size: 1rem;
+}
+
+/* ===== ANIMACION ===== */
+
+@keyframes aparecer{
+
+    from{
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width: 600px){
+
+    h1{
+        font-size: 2.2rem;
+    }
+
+    header p{
+        font-size: 1rem;
+    }
+
+    .comando{
+        padding: 20px;
+    }
+
+}
